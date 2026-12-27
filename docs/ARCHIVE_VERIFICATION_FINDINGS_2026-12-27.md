@@ -37,3 +37,7 @@ Actual native 1080p Sony progressive pilot verified all 552 video frames and ful
 ## Implementation backlog
 
 Add the proven serial archive settings and metadata-preserving 1080p video track rewrite to review branch after full test coverage. Test source-family behavior, actual Resolve conform, interrupted-run recovery, non-overwriting output, and stale identity badges. Keep the existing app and original source files unchanged until a reviewed integration is accepted.
+
+## 14:34 archive window verification
+
+A real progressive 4K 4:2:2 camera family has now produced 178 unique verified 1920×1080 10-bit 4:2:0 HEVC archival derivatives: 27.03 GB source to 3.50 GB output (87.0% smaller), zero holds in this cohort, all 178 output paths present with expected byte sizes. Each receipt records full output decode, exact copied audio and camera-data payload checks, original frame timing, source metadata and copied sidecar hash, and output SHA. Original sources remain untouched, so this is potential 23.53 GB savings, not physical free capacity reclaimed. Editor reconform has not been tested. Subsequent camera families still require independent pilot gates, especially true interlaced material with eight independent mono PCM tracks, source timecode and field cadence. GPU batches are serialized; no interruption mid-file.
