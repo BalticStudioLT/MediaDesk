@@ -137,3 +137,14 @@ The 20-row screen was expanded to the **entire 986-row FLEURS Lithuanian test sp
 - Final result SHA-256 `213a4b0f568cffdf5ea8fcdb8209cc0e79c8f2e4b244782b5da424f5fbbbb654`. No private footage, live index, model installation or desktop GPU priority changes.
 
 This supports the laptop's actual Lithuanian recognition quality on a defined public benchmark. It does **not** resolve the speech disagreement with historical committed professional footage or establish equivalent quality on noisy multi-speaker recordings. Hold production ASR merge until a current matched desktop check or trustworthy in-domain reference is available.
+
+### Same-input long-form batching screen (04:02 local)
+
+80 evenly preselected FLEURS Lithuanian test utterances formed ten deterministic 8-utterance sequences, each joined with 0.3s silence, 909.60s total audio and 1,392 reference words. Both arms processed identical PCM per sample with the same pinned model on the laptop, alternating arm order. Native sequential decoding vs faster-whisper 1.2.1 `BatchedInferencePipeline`, batch_size=4, explicit timestamps and same exposed ASR parameters. Batching uses different internal VAD/chunking; it is not exact output parity.
+
+| Arm | Word edits | WER | Inference time |
+|---|---:|---:|---:|
+| Sequential | 284 | 20.40% | 19.546s |
+| Batch 4 | 241 | 17.31% | 13.346s |
+
+Batch 4 was 1.46× faster (31.7% less inference time), 3.09 percentage points lower WER, fewer word edits in 8/10 sequences. All reported timestamps were within valid input bounds, but actual timing accuracy was not measured. No identical normalized hypotheses across the two arms. Receipt SHA-256 `391dbeb6a5728caf908267e6b34773a1d9fd51c431f150b3645b11291e6165f5`. This is a concatenated read-speech stress test, not the full individual-utterance score or actual professional multi-speaker corpus. Promising opt-in research; requires matched natural long-form and timestamp accuracy checks before replacing native ASR. No live changes.
