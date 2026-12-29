@@ -127,3 +127,13 @@ Three preselected previously completed professional sources, one stereo PCM came
 | Previous camera sample | 300 | 298 | 84 | 28.00% |
 
 Across four clips, 547 edits / 1,048 stored desktop tokens = 52.19% normalized cross-device disagreement. These compare historical committed cues with a new run, NOT ground-truth WER and NOT an attribution to GPU architecture: the historical runtime/model and identical historical PCM/chunk state are not independently proven. Current native source confirms 120s extraction, exact PCM and ASR settings, but does not establish historical configuration. The public held-out WER screen and exact laptop repeatability still stand. Do not silently substitute remote transcripts or promote staged receipts based on these results. Next useful qualification requires a controlled same-input current-desktop reference when GPU priority permits, or a separately measured ground-truth professional sample; not more blind comparisons to historical cues. No private paths, transcripts, or audio in this document.
+
+### Full public Lithuanian held-out qualification (03:53 local)
+
+The 20-row screen was expanded to the **entire 986-row FLEURS Lithuanian test split**, pinned Google FLEURS revision `d5f215a493cfee7cb1c6cf53fca907904cd02f61` (CC BY 4.0), no filtering. Exact previous 20 rows plus 966 newly evaluated rows with the same pinned Paprika model and CUDA `int8_float16`, CTranslate2 4.9.4 (RTX 4070 laptop). Verified all unique row positions 0–985, checkpoint/final receipt correspondence and aggregate recomputation.
+
+- 17,136 reference words, 2,017 word edits: **11.77% WER**; 108,980 reference characters, 7,526 character edits: **6.91% CER**. NFC casefold, alphanumeric words, punctuation stripped; CER excludes spaces. This is measured under this exact protocol, not necessarily comparable to reported scores using different normalization or segmentation.
+- 10,686.54 seconds / 2h 58m 6.54s audio, 322.22s summed inference (approximately 33.2× real time, excludes model loading and decode); 365.34s wall time for the 966 additional rows, excluding model load. Prior 20-row pilot WER 12.42%, consistent but not a substitute for the full split.
+- Final result SHA-256 `213a4b0f568cffdf5ea8fcdb8209cc0e79c8f2e4b244782b5da424f5fbbbb654`. No private footage, live index, model installation or desktop GPU priority changes.
+
+This supports the laptop's actual Lithuanian recognition quality on a defined public benchmark. It does **not** resolve the speech disagreement with historical committed professional footage or establish equivalent quality on noisy multi-speaker recordings. Hold production ASR merge until a current matched desktop check or trustworthy in-domain reference is available.
