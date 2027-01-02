@@ -1,0 +1,5 @@
+# MP4 header-only stub: classify separately from large damaged media
+
+Date: 2026-12-31. A native index entry failed with `moov atom not found`. The complete 48-byte input was read, with unchanged size and mtime. All top-level ISO BMFF box extents exactly cover the file: `ftyp` 28 bytes (20-byte payload), `free` 8 bytes (empty), `mdat` 12 bytes (four-byte payload, size zero extends to EOF). There is no `moov` or meaningful video payload. This is a tiny invalid MP4 stub, not a missing codec or evidence of an ordinary large recoverable recording.
+
+Related similarly named indexed derivatives exist, but matching names do not prove content equivalence. Preserve the source and those alternatives. For a future regression, generate a tiny structural stub and classify it as invalid/incomplete container rather than repeating decoder retries; unknown or absent media is not a successful zero-duration index. Do not use this case to declare all missing-moov files irrecoverable. No live source, index, or worker change was made.
